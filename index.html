@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>異世界轉生職業測驗</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: auto; padding: 20px; line-height: 1.6; color: #333; }
+        .section { display: none; background-color: #f9f9f9; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .active { display: block; }
+        .option-btn { display: block; width: 100%; margin: 12px 0; padding: 12px; cursor: pointer; font-size: 16px; background-color: #fff; border: 2px solid #ddd; border-radius: 6px; transition: 0.2s; text-align: left; }
+        .option-btn:hover { background-color: #e6f2ff; border-color: #0078d7; }
+        .primary-btn { display: block; width: 100%; padding: 15px; font-size: 18px; color: white; background-color: #0078d7; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        .primary-btn:hover { background-color: #005a9e; }
+        h1, h2 { color: #2c3e50; }
+        .highlight { color: #d35400; font-weight: bold; }
+        
+        /* 表單區塊的 CSS 樣式 */
+        .cta-btn { display: block; width: 100%; padding: 15px; font-size: 18px; color: white; background-color: #27ae60; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 20px; text-align: center; transition: background-color 0.3s; }
+        .cta-btn:hover { background-color: #219150; }
+        .cta-btn:disabled { background-color: #95a5a6; cursor: not-allowed; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; }
+        .footer-note { font-size: 13px; color: #7f8c8d; margin-top: 15px; text-align: center; }
+        .resource-link { display: block; width: 100%; margin: 10px 0; padding: 15px; font-size: 16px; background-color: #fff; border: 2px solid #2980b9; border-radius: 6px; text-align: center; text-decoration: none; color: #2980b9; font-weight: bold; transition: 0.2s; box-sizing: border-box;}
+        .resource-link:hover { background-color: #2980b9; color: white; }
+    </style>
+</head>
+<body>
+
+<div id="intro-section" class="section active">
+    <h1>✨ 異世界轉生大廳 ✨</h1>
+    <p>「勇敢的靈魂啊，歡迎來到交界地。」轉生女神溫柔地看著你。</p>
+    <p>「在前往新的世界之前，我需要了解你的靈魂特質。這 10 個情境抉擇，將決定你會在異世界覺醒什麼樣的天賦，同時……也會揭示你在原本的現實世界中，最適合你的公職與國營天職。」</p>
+    <p>準備好迎接你的新人生了嗎？</p>
+    <button class="primary-btn" onclick="startQuiz()">確認轉生，開始測驗</button>
+</div>
+
+<div id="quiz-section" class="section">
+    <h2 id="question-text">載入題目中...</h2>
+    <div id="options-container"></div>
+</div>
+
+<div id="result-section" class="section">
+    <h2>轉生完成！你的異世界職業是：<br><span id="result-type" class="highlight" style="font-size: 1.5em;"></span></h2>
+    
+    <div style="background-color: #e8f6f3; padding: 15px; border-radius: 8px; margin: 20px 0;">
+        <p><strong>🔮 命運的啟示：</strong></p>
+        <p id="result-reason"></p> 
+    </div>
+
+    <p>根據你的靈魂特質，回到現實世界後，最適合你的兩種鐵飯碗工作是：</p>
+    <ul id="job-recommendations" style="font-size: 18px; font-weight: bold; color: #2980b9;"></ul>
+    
+    <button id="show-form-btn" class="cta-btn" onclick="showForm()">查看詳細考情與下載教材</button>
+
+    <div id="form-section" style="display: none; margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ccc;">
+        <div class="header" style="text-align: center; margin-bottom: 20px;">
+            <h2 id="form-title" style="margin-bottom: 5px;">領取專屬分析報告</h2>
+            <p id="form-subtitle" style="margin-top: 0; color: #555;">請留下您的聯絡資訊，我們將提供詳細類科介紹與歷屆考古題。</p>
+        </div>
+        
+        <form id="leadForm">
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+            </div>
+            <div class="form-group">
+                <label>手機號碼</label>
+                <input type="tel" id="phone" name="phone" required pattern="09[0-9]{8}" placeholder="例如：0912345678">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" name="email" required placeholder="請輸入您的電子郵件">
+            </div>
+            <button type="submit" id="submit-btn" class="cta-btn">立即領取 ✅</button>
+        </form>
+
+        <div id="success-message" style="display: none; text-align: center;">
+            <h3 style="color: #27ae60; margin-bottom: 25px;">🎉 感謝填寫資料！<br>請點擊下方連結獲取所需資源：</h3>
+            <div style="display: flex; flex-direction: column;">
+                <a href="https://www.3people.com.tw/" target="_blank" class="resource-link">📘 考試資訊專區</a>
+                <a href="https://lihi2.com/042r5/quiz" target="_blank" class="resource-link">📝 考古題下載專區</a>
+                <a href="https://lihi2.com/mYrSe/quiz" target="_blank" class="resource-link">🎥 課程試閱專區</a>
+            </div>
+        </div>
+
+        <div class="footer-note" id="form-footer">
+            您的個人資料僅供本次測驗結果發送與相關考情諮詢使用。
+        </div>
+    </div>
+    
+    <button class="primary-btn" onclick="location.reload()" style="margin-top: 30px; background-color: #95a5a6;">重新轉生 (再測一次)</button>
+</div>
+
+<script>
+    // 職業定義與結語
+    const jobTypes = {
+        "GuildStaff": { name: "公會櫃檯 (細心/行政型)", jobs: ["高普考 - 一般行政", "司法特考 - 錄事"], reason: "你在異世界展現了極佳的耐心、文書處理與後勤管理能力！這對應到現實中的行政公職，需要細心處理公文、檔案與協助民眾解決繁雜事務，你是維持組織與國家機器穩定運作不可或缺的基石。" },
+        "Paladin": { name: "聖騎士 (正義/秩序型)", jobs: ["警察特考 - 行政警察", "司法特考 - 法警"], reason: "面對危機時，你總是挺身而出，具備強烈的正義感與守護他人的決心。在現實世界裡，最適合你的就是維護社會秩序、執行公權力的警察或法警，你是民眾安居樂業的堅強後盾。" },
+        "Merchant": { name: "異界商人 (數字/商業型)", jobs: ["公股銀行 - 銀行辦事員", "國營聯招 - 企管"], reason: "你對資源分配、投資報酬與商業運作有著極高的敏銳度！這份精打細算的天賦，完美契合銀行的存放款業務或是國營企業的經營企劃與採購管理，你的大腦就是最精密的算盤。" },
+        "Alchemist": { name: "鍊金術士 (研究/技術型)", jobs: ["中油 - 煉製類", "台水 - 化驗類"], reason: "你充滿好奇心，喜歡探究事物的本質，並熱衷於實驗與分析。這對應到需要高度專業的化驗與製程技術工作，無論是油品的煉製還是水質的檢驗把關，都需要你這種一絲不苟的職人精神。" },
+        "Ranger": { name: "遊俠 (外勤/機動型)", jobs: ["郵局 - 外勤郵遞", "台電 - 配電線路維護"], reason: "你不喜歡被困在辦公室，嚮往自由、具備強健的體魄與機動性！現實中，負責城鄉各處信件包裹投遞的郵務士，或是四處奔波搶修線路的台電維護員，正是需要你這種能適應各種環境的行動派。" },
+        "Engineer": { name: "魔導技師 (工程/邏輯型)", jobs: ["國營聯招 - 機械/電機", "台糖 - 化工/機械"], reason: "你擁有強大的邏輯建構能力，比起空談，你更喜歡動手修復或創造設備。這種硬核的工程思維，絕對是國營事業中負責機電設施規劃、維護與運轉的搶手人才，你是推動工業巨輪的核心。" }
+    };
+
+    let scores = { GuildStaff: 0, Paladin: 0, Merchant: 0, Alchemist: 0, Ranger: 0, Engineer: 0 };
+    let currentQuestionIndex = 0;
+
+    const questions = [
+        {
+            text: "【第1題】轉生後，國王給了你一筆啟動資金，你會怎麼使用？",
+            options: [
+                { text: "投資村莊的農產貿易，低買高賣", type: "Merchant" },
+                { text: "購買最好的防具，加入城鎮守衛隊", type: "Paladin" },
+                { text: "買下各式草藥與實驗器材，開始研究", type: "Alchemist" },
+                { text: "買帳冊與文具，先幫國王記帳管理國庫", type: "GuildStaff" }
+            ]
+        },
+        {
+            text: "【第2題】冒險途中遇到損壞的魔法傳送陣，你會怎麼做？",
+            options: [
+                { text: "研究魔法迴路，嘗試重新接線修復它", type: "Engineer" },
+                { text: "在周圍巡邏，確保修復期間沒有魔物靠近", type: "Ranger" },
+                { text: "仔細記錄損壞狀況，回報給公會處理", type: "GuildStaff" },
+                { text: "評估維修成本，看能不能向當地領主請款", type: "Merchant" }
+            ]
+        },
+        {
+            text: "【第3題】村莊突然被低級史萊姆包圍，村民陷入恐慌！",
+            options: [
+                { text: "立刻拔劍，擋在村民最前面迎戰", type: "Paladin" },
+                { text: "利用地形優勢，在周圍快速佈置陷阱", type: "Ranger" },
+                { text: "架設魔導砲塔，用強大的火力集中掃射", type: "Engineer" },
+                { text: "收集史萊姆黏液，發現這是珍貴的煉金材料", type: "Alchemist" }
+            ]
+        },
+        {
+            text: "【第4題】在酒館裡，你無意間聽到一個隱藏寶箱的情報...",
+            options: [
+                { text: "立刻出發，憑著直覺與野外求生技巧尋找", type: "Ranger" },
+                { text: "花點錢請酒保喝酒，套出更精確的座標", type: "Merchant" },
+                { text: "回到公會翻閱歷史地圖，交叉比對情報真偽", type: "GuildStaff" },
+                { text: "組織一支隊伍，制定嚴密的探索與防禦計畫", type: "Paladin" }
+            ]
+        },
+        {
+            text: "【第5題】你在遺跡中撿到一本沒有文字的魔法書。",
+            options: [
+                { text: "使用各種顯影藥水與光譜分析來解碼", type: "Alchemist" },
+                { text: "拆解書本的裝訂結構，尋找隱藏的機關", type: "Engineer" },
+                { text: "將它妥善編目，放入圖書館的危險物品區", type: "GuildStaff" },
+                { text: "上交給神殿的主教，避免邪惡力量外洩", type: "Paladin" }
+            ]
+        },
+        {
+            text: "【第6題】終於要組隊討伐魔王了，你會選擇擔任什麼位置？",
+            options: [
+                { text: "負責扛下所有傷害的重裝坦克", type: "Paladin" },
+                { text: "在周圍游走，隨時支援並牽制敵人的游擊手", type: "Ranger" },
+                { text: "操作攻城器械與修復裝備的後勤技師", type: "Engineer" },
+                { text: "掌管團隊物資與戰利品分配的補給官", type: "Merchant" }
+            ]
+        },
+        {
+            text: "【第7題】打倒魔王後，國王賞賜你一片荒廢的領地。",
+            options: [
+                { text: "先做人口普查與戶籍登記，建立行政系統", type: "GuildStaff" },
+                { text: "招商引資，建立市集與貿易路線", type: "Merchant" },
+                { text: "設立實驗室，改良當地的土壤與農作物", type: "Alchemist" },
+                { text: "引進大型水車與齒輪機具，推動工業化", type: "Engineer" }
+            ]
+        },
+        {
+            text: "【第8題】領地舉辦了一場盛大的魔法祭典，你會報名哪項比賽？",
+            options: [
+                { text: "新型魔藥調製大賽", type: "Alchemist" },
+                { text: "跨越森林障礙的越野越野賽", type: "Ranger" },
+                { text: "騎士團的無差別格鬥競技", type: "Paladin" },
+                { text: "魔導機關車的改裝與競速賽", type: "Engineer" }
+            ]
+        },
+        {
+            text: "【第9題】在礦坑中，你發現了一種會發光的未知礦石。",
+            options: [
+                { text: "估算它的稀有度，並思考如何包裝成精品販售", type: "Merchant" },
+                { text: "測試它的導電性與硬度，看能否做為新動力源", type: "Engineer" },
+                { text: "將其磨成粉末，測試是否能產生新的化學反應", type: "Alchemist" },
+                { text: "將發現的地點與礦石特徵記錄成詳細的公文報告", type: "GuildStaff" }
+            ]
+        },
+        {
+            text: "【第10題】女神再次降臨，告訴你可以帶走一樣東西回到現實世界。",
+            options: [
+                { text: "異世界所有物種與歷史的完整百科全書", type: "GuildStaff" },
+                { text: "象徵榮譽與勇氣的不屈臂章", type: "Paladin" },
+                { text: "能適應各種極端氣候的旅行斗篷", type: "Ranger" },
+                { text: "永遠能源源不絕生出金幣的錢袋", type: "Merchant" }
+            ]
+        }
+    ];
+
+    function startQuiz() {
+        document.getElementById('intro-section').classList.remove('active');
+        document.getElementById('quiz-section').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            showResult();
+            return;
+        }
+        
+        const q = questions[currentQuestionIndex];
+        document.getElementById('question-text').innerText = q.text;
+        
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = ""; 
+        
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt.text;
+            btn.onclick = () => answerQuestion(opt.type);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function answerQuestion(selectedType) {
+        scores[selectedType]++; 
+        currentQuestionIndex++; 
+        loadQuestion(); 
+    }
+
+    function showResult() {
+        document.getElementById('quiz-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+
+        let highestType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+        const resultData = jobTypes[highestType];
+        
+        document.getElementById('result-type').innerText = resultData.name;
+        document.getElementById('result-reason').innerText = resultData.reason;
+        
+        const ul = document.getElementById('job-recommendations');
+        ul.innerHTML = ""; 
+        resultData.jobs.forEach(job => {
+            const li = document.createElement('li');
+            li.innerText = job;
+            ul.appendChild(li);
+        });
+    }
+
+    // 展開表單的函數
+    function showForm() {
+        document.getElementById('show-form-btn').style.display = 'none'; 
+        const formSection = document.getElementById('form-section');
+        formSection.style.display = 'block'; 
+        formSection.scrollIntoView({ behavior: 'smooth' }); 
+    }
+
+    // ====== 修改核心：表單送出與 GAS API 串接邏輯 ======
+    document.getElementById('leadForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // 阻止畫面重載
+
+        const submitBtn = document.getElementById('submit-btn');
+        const originalText = submitBtn.innerText;
+        
+        // 1. 讓按鈕顯示傳送中，並停用按鈕避免重複點擊
+        submitBtn.innerText = "資料傳送中... ⏳";
+        submitBtn.disabled = true;
+
+        // 2. 將表單資料打包成 FormData 格式
+        const formData = new FormData(this);
+
+        // 3. 你剛剛部署的 Google Apps Script API 網址
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbySuE_2E4mI6y2UzLOdSmbZ6JPvi7Ve3T638M1GAMov5RbFgBGvfkk3zbgpUifKawtLvg/exec';
+
+        // 4. 使用 fetch 發送資料到試算表
+        fetch(scriptURL, { method: 'POST', body: formData })
+            .then(response => {
+                // 成功送出後，隱藏表單區塊
+                document.getElementById('leadForm').style.display = 'none';
+                document.getElementById('form-title').style.display = 'none';
+                document.getElementById('form-subtitle').style.display = 'none';
+                document.getElementById('form-footer').style.display = 'none';
+                
+                // 顯示領取資源的畫面
+                document.getElementById('success-message').style.display = 'block';
+            })
+            .catch(error => {
+                // 如果網路錯誤或發生例外狀況
+                console.error('Error!', error.message);
+                alert('伺服器忙碌中，資料傳送失敗，請稍後再試！');
+                
+                // 恢復按鈕狀態讓使用者可以重試
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            });
+    });
+
+</script>
+</body>
+</html>
